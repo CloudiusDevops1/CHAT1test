@@ -1,0 +1,21 @@
+</html>
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00Da500001UdG4j',
+				'HOAM_Chat',
+				'https://syc.my.site.com/ESWHOAMChat1776335063219',
+				{
+					scrt2URL: 'https://syc.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://syc.my.site.com/ESWHOAMChat1776335063219/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+</html>
