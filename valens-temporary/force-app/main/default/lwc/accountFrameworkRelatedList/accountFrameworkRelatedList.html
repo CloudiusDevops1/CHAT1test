@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title={headerTitle}>
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-p-around_medium">
+                <lightning-spinner
+                    alternative-text="Loading framework data"
+                    size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:false={isLoading}>
+            <!-- Action Buttons -->
+            <div slot="actions" class="slds-button-group">
+                <template if:true={showDownloadPdfButton}>
+                    <lightning-button
+                        label={pdfButtonLabel}
+                        icon-name="utility:download"
+                        onclick={handleDownloadPdf}
+                        variant="brand"
+                        disabled={isUploading}>
+                    </lightning-button>
+                    <lightning-button
+                        label={wordButtonLabel}
+                        icon-name="utility:download"
+                        onclick={handleDownloadWord}
+                        variant="brand"
+                        class="slds-m-left_x-small"
+                        disabled={isUploading}>
+                    </lightning-button>
+                    <lightning-button
+                        label="Automotive Proposal Template"
+                        icon-name="utility:download"
+                        onclick={handleDownloadQuoteTemplate}
+                        variant="brand"
+                        class="slds-m-left_x-small">
+                    </lightning-button>
+                </template>
+                <template if:true={showUpdateFrameworkButton}>
+                    <lightning-button
+                        label="Update Account Framework"
+                        icon-name="utility:edit"
+                        onclick={handleUpdateFramework}
+                        variant="brand"
+                        class="slds-m-left_x-small">
+                    </lightning-button>
+                </template>
+            </div>
+
+            <!-- Product Tables -->
+            <div class="slds-p-around_medium">
+                <template if:true={hasProductGroups}>
+                    <template for:each={productGroups} for:item="productGroup">
+                        <c-account-framework-product-table
+                            key={productGroup.productId}
+                            product-group={productGroup}
+                            status={frameworkStatus}
+                            read-only="true">
+                        </c-account-framework-product-table>
+                    </template>
+                </template>
+
+                <!-- No Data Message -->
+                <template if:false={hasProductGroups}>
+                    <div class="slds-text-align_center slds-m-vertical_large">
+                        <lightning-icon
+                            icon-name="utility:info"
+                            size="medium"
+                            alternative-text="No data"
+                            class="slds-m-bottom_small">
+                        </lightning-icon>
+                        <p class="slds-text-heading_small slds-text-color_weak">
+                            No pricing data available for this framework
+                        </p>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                            Pricing items will appear here once added to this framework
+                        </p>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </lightning-card>
+</template>

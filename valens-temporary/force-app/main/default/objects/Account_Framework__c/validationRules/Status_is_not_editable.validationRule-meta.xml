@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_is_not_editable</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISCHANGED( Status__c )&amp;&amp;  $Profile.Name &lt;&gt;&quot;System Administrator&quot;</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>You can&apos;t update the status field manually. Only approvers can update through the Approval History component.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,120 @@
+<template>
+    <!-- Only render if there's a pending approval for current user -->
+    <template if:true={showButtons}>
+        <lightning-card>
+            <div class="slds-p-around_medium approval-buttons-container">
+                <!-- Approval Info Banner -->
+                <div class="slds-box slds-theme_alert-texture approval-banner slds-m-bottom_small">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon
+                                icon-name="utility:clock"
+                                size="small"
+                                alternative-text="Pending Approval">
+                            </lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-body_regular">
+                                <strong>Pending Approval</strong>
+                                <template if:true={pendingApprovalInfo.submitterName}>
+                                    <span> - Submitted by {pendingApprovalInfo.submitterName}</span>
+                                </template>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="slds-grid slds-gutters_small slds-grid_align-center">
+                    <div class="slds-col">
+                        <lightning-button
+                            label="Approve"
+                            variant="brand"
+                            icon-name="utility:check"
+                            onclick={handleApproveClick}
+                            disabled={isProcessing}>
+                        </lightning-button>
+                    </div>
+                    <div class="slds-col">
+                        <lightning-button
+                            label="Reject"
+                            variant="destructive"
+                            icon-name="utility:close"
+                            onclick={handleRejectClick}
+                            disabled={isProcessing}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+
+    <!-- Loading State -->
+    <template if:true={isLoading}>
+        <div class="slds-is-relative slds-p-around_small loading-container">
+            <lightning-spinner
+                alternative-text="Checking approval status"
+                size="small">
+            </lightning-spinner>
+        </div>
+    </template>
+
+    <!-- Approval Modal -->
+    <template if:true={showModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-labelledby="modal-heading-approval"
+            aria-modal="true"
+            class={modalClass}>
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        alternative-text="Close"
+                        variant="bare-inverse"
+                        class="slds-modal__close"
+                        onclick={handleCloseModal}>
+                    </lightning-button-icon>
+                    <h2 id="modal-heading-approval" class="slds-text-heading_medium">
+                        {modalTitle}
+                    </h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-form-element">
+                        <lightning-textarea
+                            name="comments"
+                            label="Comments (Optional)"
+                            placeholder="Enter any comments for this approval action..."
+                            value={comments}
+                            onchange={handleCommentsChange}
+                            max-length="4000">
+                        </lightning-textarea>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Cancel"
+                        onclick={handleCloseModal}
+                        disabled={isProcessing}>
+                    </lightning-button>
+                    <lightning-button
+                        label={modalButtonLabel}
+                        variant={modalButtonVariant}
+                        onclick={handleConfirmAction}
+                        disabled={isProcessing}
+                        class="slds-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class={backdropClass}></div>
+    </template>
+</template>

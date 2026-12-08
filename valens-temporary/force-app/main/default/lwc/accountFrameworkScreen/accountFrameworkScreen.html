@@ -1,0 +1,151 @@
+<template>
+    <lightning-card>
+        <!-- Header Section -->
+        <div slot="title">
+            <div class="slds-page-header">
+                <div class="slds-media slds-media_center">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="standard:account" size="medium"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <h1 class="slds-page-header__title slds-truncate" title={headerTitle}>
+                            {headerTitle}
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons in Header -->
+        <div slot="actions" class="slds-grid slds-gutters_small">
+            <div class="slds-col">
+                <lightning-button
+                    label="Add Product"
+                    icon-name="utility:add"
+                    variant="brand"
+                    onclick={handleAddProduct}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+            <div class="slds-col">
+                <lightning-button
+                    label="Undo"
+                    icon-name="utility:undo"
+                    variant="neutral"
+                    onclick={handleUndo}
+                    disabled={isUndoDisabled}>
+                </lightning-button>
+            </div>
+            <div class="slds-col">
+                <lightning-button
+                    label="Save Pricing"
+                    icon-name="utility:save"
+                    variant="success"
+                    onclick={handleSavePricing}
+                    disabled={isSaveDisabled}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="slds-card__body slds-card__body_inner">
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-m-vertical_xx-large">
+                    <lightning-spinner
+                        alternative-text="Loading framework data"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Framework Data Display -->
+            <template if:false={isLoading}>
+                <!-- Framework Status Banner - only shown when products are displayed -->
+                <template if:true={showStatusBanner}>
+                    <div class={statusBannerClass}>
+                        <lightning-icon
+                            icon-name={statusIcon}
+                            size="small"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <span class="slds-text-body_regular">
+                            Status: <strong>{frameworkStatus}</strong>
+                        </span>
+                        <template if:true={isGeneralFramework}>
+                            <span class="slds-m-left_small general-framework-label">
+                                (General Framework)
+                            </span>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Product Groups Section -->
+                <template if:true={hasProductGroups}>
+                    <div class="product-groups-container">
+                        <template for:each={productGroups} for:item="productGroup">
+                            <div key={productGroup.productId} class="product-group-wrapper slds-m-bottom_large">
+                                <c-account-framework-product-table
+                                    product-group={productGroup}
+                                    status={frameworkStatus}
+                                    onpricechange={handlePriceChange}
+                                    onquantitychange={handleQuantityChange}
+                                    onaddrow={handleAddRow}
+                                    onremoverow={handleRemoveRow}
+                                    onremoveproduct={handleRemoveProduct}
+                                    onremoveyear={handleRemoveYear}
+                                    onaddyear={handleAddYear}>
+                                </c-account-framework-product-table>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Bottom Add Product Button -->
+                    <div class="slds-text-align_center slds-m-top_large">
+                        <lightning-button
+                            label="Add Product"
+                            icon-name="utility:add"
+                            variant="neutral"
+                            onclick={handleAddProduct}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <!-- Empty State -->
+                <template if:false={hasProductGroups}>
+                    <div class="slds-text-align_center slds-m-vertical_xx-large">
+                        <lightning-icon
+                            icon-name="utility:products"
+                            size="large"
+                            class="slds-m-bottom_medium">
+                        </lightning-icon>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_small">
+                            No Products Added Yet
+                        </h3>
+                        <p class="slds-text-body_regular slds-m-bottom_medium">
+                            Start by adding products to create your pricing framework
+                        </p>
+                        <lightning-button
+                            label="Add Your First Product"
+                            icon-name="utility:add"
+                            variant="brand"
+                            onclick={handleAddProduct}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- Product Picker Modal -->
+    <template if:true={showProductPicker}>
+        <c-account-framework-product-picker
+            is-open={showProductPicker}
+            available-products={availableProducts}
+            existing-product-ids={existingProductIds}
+            onproductselected={handleProductSelected}
+            oncancel={handleProductPickerCancel}
+            onclose={handleProductPickerCancel}>
+        </c-account-framework-product-picker>
+    </template>
+</template>

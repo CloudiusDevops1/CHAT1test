@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>accountFrameworkScreen</members>
+        <members>accountFrameworkProductTable</members>
+        <members>accountFrameworkProductPicker</members>
+        <members>accountFrameworkRelatedList</members>
+        <members>accountFrameworkApprovalButtons</members>
+        <members>accountFrameworkPriceCell</members>
+        <members>addProductsToOpportunity</members>
+        <members>addProductsToOrder</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>AccountFrameworkController</members>
+        <members>AccountFrameworkControllerTest</members>
+        <members>AccountFrameworkApprovalController</members>
+        <members>AccountFrameworkApprovalControllerTest</members>
+        <members>AccountFrameworkPdfController</members>
+        <members>AccountFrameworkPdfControllerTest</members>
+        <members>AccountFrameworkQuoteTemplateController</members>
+        <members>AddProductsController</members>
+        <members>AddProductsControllerTest</members>
+        <members>OrderProductsController</members>
+        <members>OrderProductsControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>AccountFrameworkPdf</members>
+        <members>AccountFrameworkWord</members>
+        <members>AccountFrameworkQuoteTemplate</members>
+        <name>ApexPage</name>
+    </types>
+    <types>
+        <members>Account_Framework__c</members>
+        <members>Account_Framework_Item__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Opportunity.Account_Framework__c</members>
+        <members>Opportunity.Opportunity_Product_Change_Message__c</members>
+        <members>Opportunity.Last_Updated_Line_Item_ID__c</members>
+        <members>Order.Account_Framework__c</members>
+        <members>Product2.Available_for_framework__c</members>
+        <members>Product2.Available_for_framework_ProAV__c</members>
+        <members>QuoteLineItem.Product_Available_for_framework_Both__c</members>
+        <members>Quote.Product_Not_Found_In_Account_Framework__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Opportunity.Add_Products_LWC</members>
+        <members>Order.Add_Products_LWC</members>
+        <members>Account.Account_Framework</members>
+        <name>QuickAction</name>
+    </types>
+    <types>
+        <members>Account_Framework__c-Valens Price Book Layout</members>
+        <members>Account_Framework_Item__c-Valens Price Book Item Layout</members>
+        <members>Opportunity-Opportunity - Admin Layout</members>
+        <members>Opportunity-ProAV Layout</members>
+        <members>Opportunity-Auto Tech Evaluation%2C Design Cycle %26 Rolling Forecast Layout</members>
+        <members>Order-Order Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Account_Framework_Record_Page</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Account_Framework__c.Quantity_Step_Change_Approval_Automotive</members>
+        <members>Account_Framework__c.Quantity_Step_Change_Approval_ProAV</members>
+        <members>Account_Framework__c.Account_Framework_Approval2</members>
+        <members>Account_Framework__c.Account_Framework_Approval3</members>
+        <members>Account_Framework__c.Account_Framework_Approval_ProAV2</members>
+        <members>Account_Framework__c.Account_Framework_Approve_Automotive_V1</members>
+        <members>Account_Framework__c.Auto_Approval</members>
+        <members>Quote.Not_Relevant_to_Account_Framework</members>
+        <name>ApprovalProcess</name>
+    </types>
+    <types>
+        <members>Account_Framework_Update_Last_Approver</members>
+        <members>Account_Framework_BEFORE_AF_Project</members>
+        <members>Quote_Line_Item_Framework_Price_And_Approval</members>
+        <members>Quote_Line_Item_Product_Not_Found_In_Account_Framework</members>
+        <members>Quote_Line_Item_Creation_Run_on_Sales_Price_for_Framework_Price_changes</members>
+        <members>Opportunity_Line_Items_changes</members>
+        <members>Opportunity_Line_Items_changes_1</members>
+        <members>Opportunity_Product_After_Send_Email_On_Changes</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>Account_Framework__c</members>
+        <members>Account_Framework_Item__c</members>
+        <name>CustomTab</name>
+    </types>
+    <version>64.0</version>
+</Package>

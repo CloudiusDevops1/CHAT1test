@@ -1,0 +1,81 @@
+/**
+ * Styles for Account Framework Product Picker component
+ * @author Valens Development Team
+ * @date 2025
+ */
+
+/* Ensure modal is centered and has proper z-index */
+.slds-modal {
+    z-index: 9001;
+}
+
+/* Ensure backdrop is below modal but above other content */
+.slds-backdrop {
+    z-index: 9000;
+}
+
+/* Ensure modal container has proper sizing */
+.slds-modal__container {
+    max-width: 40rem;
+    width: 100%;
+}
+
+/* Add spacing for product code display */
+.slds-form-element__control {
+    padding: 0.5rem 0;
+}
+
+/* Improve readability of product code */
+.slds-text-body_regular {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Style for no products message */
+.slds-text-align_center {
+    text-align: center;
+}
+
+/* Ensure footer buttons are properly aligned */
+.slds-modal__footer {
+    justify-content: flex-end;
+}
+
+/* Add hover effect for better UX */
+.slds-modal__close:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure proper spacing in modal content */
+.slds-modal__content {
+    min-height: 8rem;
+}
+
+/* RTL Support for Hebrew language */
+[dir="rtl"] .slds-modal__footer {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .slds-modal__close {
+    right: auto;
+    left: 1rem;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 48em) {
+    .slds-modal__container {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+}
+
+/* Accessibility: Focus styles */
+.slds-modal__close:focus {
+    outline: 2px solid #1589ee;
+    outline-offset: 2px;
+}
+
+/* Ensure combobox dropdown is visible above modal backdrop */
+lightning-combobox {
+    z-index: 9002;
+}

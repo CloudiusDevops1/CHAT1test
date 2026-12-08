@@ -1,0 +1,82 @@
+/**
+ * Styles for Account Framework Approval Buttons component
+ */
+
+/* Container styling */
+.approval-buttons-container {
+    background-color: #fafaf9;
+    border-radius: 0.25rem;
+}
+
+/* Warning banner styling */
+.approval-banner {
+    background-color: #ffe69c;
+    border-color: #fe9339;
+}
+
+.approval-banner .slds-text-body_regular {
+    color: #181818;
+}
+
+/* Button container */
+.slds-grid_align-center {
+    justify-content: center;
+}
+
+/* Modal styling */
+.slds-modal {
+    z-index: 9001;
+}
+
+.slds-backdrop {
+    z-index: 9000;
+}
+
+.slds-modal__container {
+    max-width: 32rem;
+    width: 100%;
+}
+
+.slds-modal__content {
+    min-height: 6rem;
+}
+
+/* Loading spinner container */
+.loading-container {
+    position: relative;
+    min-height: 2rem;
+}
+
+/* RTL Support for Hebrew */
+[dir="rtl"] .slds-modal__footer {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .slds-modal__close {
+    right: auto;
+    left: 1rem;
+}
+
+[dir="rtl"] .slds-media__figure {
+    margin-right: 0;
+    margin-left: 0.75rem;
+}
+
+/* Accessibility focus styles */
+lightning-button:focus-within {
+    outline: 2px solid #0176d3;
+    outline-offset: 2px;
+}
+
+.slds-modal__close:focus {
+    outline: 2px solid #1589ee;
+    outline-offset: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 48em) {
+    .slds-modal__container {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+}

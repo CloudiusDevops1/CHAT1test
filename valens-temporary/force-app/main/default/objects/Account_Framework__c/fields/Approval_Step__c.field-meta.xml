@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Step__c</fullName>
+    <description>Step 1- Discount is between 4.5%-19.5%
+Step 2 - Discount is more than 19.5%</description>
+    <inlineHelpText>Automotive:
+Step 1- Discount is between 4.5%-19.5%
+Step 2 - Discount is more than 19.5%
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Pro AV:
+Step 1-  Discount is between 5%-15%
+Step 2 - Discount is more than 15%</inlineHelpText>
+    <label>Approval Step</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Step 1</fullName>
+                <default>false</default>
+                <label>Step 1</label>
+            </value>
+            <value>
+                <fullName>Step 2</fullName>
+                <default>false</default>
+                <label>Step 2</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

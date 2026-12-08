@@ -1,0 +1,192 @@
+<apex:page controller="AccountFrameworkPdfController"
+           renderAs="pdf"
+           contentType="application/pdf"
+           applyBodyTag="false"
+           applyHtmlTag="false"
+           showHeader="false"
+           standardStylesheets="false">
+
+    <html>
+    <head>
+        <style type="text/css">
+            @page {
+                size: A4 landscape;
+                margin: 1.5cm;
+                @top-center {
+                    content: element(header);
+                }
+                @bottom-center {
+                    content: element(footer);
+                }
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 10pt;
+                color: #333;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* ========== CONTENT PAGE STYLES ========== */
+            .document-header {
+                position: running(header);
+                text-align: center;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #0070d2;
+                padding-bottom: 15px;
+            }
+
+            .document-footer {
+                position: running(footer);
+                text-align: center;
+                font-size: 9pt;
+                color: #666;
+                border-top: 1px solid #ddd;
+                padding-top: 10px;
+            }
+
+            .header-title {
+                font-size: 18pt;
+                font-weight: bold;
+                color: #0070d2;
+                margin-bottom: 5px;
+            }
+
+            .header-subtitle {
+                font-size: 14pt;
+                color: #666;
+            }
+
+            .framework-info {
+                margin-bottom: 20px;
+                font-size: 10pt;
+            }
+
+            .framework-info-table {
+                border-collapse: collapse;
+            }
+
+            .framework-info-table td {
+                padding: 3px 10px 3px 0;
+            }
+
+            .info-label {
+                font-weight: bold;
+                width: 100px;
+            }
+
+            .product-section {
+                margin-bottom: 30px;
+                page-break-inside: avoid;
+            }
+
+            .product-header {
+                font-size: 12pt;
+                font-weight: bold;
+                color: #0070d2;
+                margin-bottom: 10px;
+                padding: 8px 10px;
+                background-color: #f3f3f3;
+                border-left: 4px solid #0070d2;
+            }
+
+            .pricing-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 15px;
+                font-size: 9pt;
+            }
+
+            .pricing-table th {
+                background-color: #0070d2;
+                color: white;
+                font-weight: bold;
+                padding: 8px 6px;
+                text-align: center;
+                border: 1px solid #0070d2;
+            }
+
+            .pricing-table td {
+                padding: 6px;
+                text-align: right;
+                border: 1px solid #ddd;
+            }
+
+            .pricing-table td.quantity-cell {
+                text-align: center;
+                font-weight: 500;
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 40px;
+                color: #666;
+                font-style: italic;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- ========== CONTENT PAGES ========== -->
+        <!-- Document Header (Running Header) -->
+        <div class="document-header">
+            <div class="header-title">{!accountName}</div>
+            <div class="header-subtitle">Price List {!frameworkName}</div>
+        </div>
+
+        <!-- Document Footer (Running Footer) -->
+        <div class="document-footer">
+            <apex:outputPanel rendered="{!NOT(ISBLANK(lastApproverName))}">
+                Approved by: {!lastApproverName} on {!lastApprovalDate}<br/>
+            </apex:outputPanel>
+            Generated on: {!generatedDateTime}
+        </div>
+
+
+        <!-- Product Groups -->
+        <apex:outputPanel rendered="{!AND(NOT(ISNULL(productGroups)), productGroups.size > 0)}">
+            <apex:repeat value="{!productGroups}" var="group">
+                <div class="product-section">
+                    <!-- Product Header -->
+                    <div class="product-header">
+                        Product: {!group.productCode} - {!group.productName}
+                    </div>
+
+                    <!-- Pricing Table -->
+                    <table class="pricing-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">From</th>
+                                <th style="width: 15%;">To</th>
+                                <apex:repeat value="{!group.years}" var="year">
+                                    <th>{!year}</th>
+                                </apex:repeat>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <apex:repeat value="{!group.rows}" var="row">
+                                <tr>
+                                    <td class="quantity-cell">{!row.fromQty}</td>
+                                    <td class="quantity-cell">{!row.toQty}</td>
+                                    <apex:repeat value="{!row.prices}" var="price">
+                                        <td>{!price.value}</td>
+                                    </apex:repeat>
+                                </tr>
+                            </apex:repeat>
+                        </tbody>
+                    </table>
+                </div>
+            </apex:repeat>
+        </apex:outputPanel>
+
+        <!-- Empty State -->
+        <apex:outputPanel rendered="{!OR(ISNULL(productGroups), productGroups.size = 0)}">
+            <div class="empty-state">
+                No pricing data available for this framework.
+            </div>
+        </apex:outputPanel>
+
+    </body>
+    </html>
+</apex:page>

@@ -1,0 +1,71 @@
+/* Component Container */
+:host {
+    display: block;
+}
+
+/* Loading Spinner Container */
+.slds-is-relative {
+    min-height: 200px;
+}
+
+/* No Data Message Styling */
+.slds-text-align_center {
+    padding: 2rem 1rem;
+}
+
+.slds-text-heading_small {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.slds-text-body_small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.slds-text-color_weak {
+    color: #706e6b;
+}
+
+/* Product Tables Spacing */
+.slds-p-around_medium c-account-framework-product-table {
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.slds-p-around_medium c-account-framework-product-table:last-child {
+    margin-bottom: 0;
+}
+
+/* Card Styling */
+lightning-card {
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Button Styling */
+lightning-button {
+    margin-left: 0.5rem;
+}
+
+/* Icon Styling in No Data Message */
+.slds-m-bottom_small {
+    margin-bottom: 0.5rem;
+}
+
+.slds-m-top_x-small {
+    margin-top: 0.25rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slds-p-around_medium {
+        padding: 1rem;
+    }
+
+    .slds-text-align_center {
+        padding: 1.5rem 1rem;
+    }
+}

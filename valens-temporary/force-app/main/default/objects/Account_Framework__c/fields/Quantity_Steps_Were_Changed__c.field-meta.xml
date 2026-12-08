@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantity_Steps_Were_Changed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set to TRUE by AccountFrameworkController.saveFrameworkData when the quantity steps (From/To) saved for a product differ from the steps defined on the matching General Framework - a boundary was edited, or a step was added or removed. The code only ever raises this flag; the approval process is responsible for clearing it.</description>
+    <inlineHelpText>Checked when a user changed the quantity steps that came in from the General Framework. Cleared by the approval process.</inlineHelpText>
+    <label>Quantity Steps Were Changed</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

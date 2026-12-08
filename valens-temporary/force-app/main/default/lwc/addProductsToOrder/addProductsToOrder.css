@@ -1,0 +1,25 @@
+/* Single-scroll design: the quick-action modal body is the ONLY scroll region.
+   We do NOT add a second (inner) scroll on the product list. The footer
+   (Cancel/Next) is pinned via position:sticky in the static resource
+   addProductsToOrderModal.css, and the search box is pinned here the same way. */
+
+/* Page 1: keep the search box + "Show Selected" link visible while the list
+   scrolls beneath them. */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+    padding-bottom: 0.25rem;
+}
+
+/* Page 2: allow the wide edit grid to scroll horizontally only; the modal body
+   handles vertical scrolling. */
+.table-scroll {
+    overflow-x: auto;
+}
+
+/* Keep the editable grid readable inside the quick action modal. */
+table.slds-table td {
+    vertical-align: top;
+}

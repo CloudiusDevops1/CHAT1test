@@ -1,0 +1,136 @@
+/**
+ * Styling for Account Framework Screen Component
+ */
+
+/* Page Header Styling */
+.slds-page-header {
+    padding: 0;
+}
+
+.slds-page-header__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #080707;
+}
+
+/* Product Groups Container */
+.product-groups-container {
+    margin-top: 1rem;
+}
+
+.product-group-wrapper {
+    padding: 1rem;
+    border-radius: 0.25rem;
+    background-color: #fafaf9;
+    border: 1px solid #e5e5e5;
+    transition: box-shadow 0.2s ease;
+}
+
+.product-group-wrapper:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Status Banner Customization */
+.slds-theme_success {
+    background-color: #d1f4e0;
+    border-color: #2e844a;
+}
+
+.slds-theme_error {
+    background-color: #feded8;
+    border-color: #ba0517;
+}
+
+.slds-theme_warning {
+    background-color: #ffe69c;
+    border-color: #fe9339;
+}
+
+.slds-theme_info {
+    background-color: #d8edff;
+    border-color: #0176d3;
+}
+
+/* Status Banner Text Color - Dark Grey */
+.slds-theme_success .slds-text-body_regular,
+.slds-theme_error .slds-text-body_regular,
+.slds-theme_warning .slds-text-body_regular,
+.slds-theme_info .slds-text-body_regular {
+    color: #181818;
+}
+
+/* General Framework Label - Darker styling for visibility */
+.general-framework-label {
+    color: #080707;
+    font-weight: 700;
+}
+
+/* Loading Spinner Container */
+.slds-is-relative {
+    position: relative;
+    min-height: 200px;
+}
+
+/* Empty State Styling */
+.slds-text-align_center h3 {
+    color: #3e3e3c;
+}
+
+.slds-text-align_center p {
+    color: #706e6b;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Action Buttons Styling */
+.slds-card__body_inner {
+    padding: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slds-page-header__title {
+        font-size: 1.25rem;
+    }
+
+    .product-group-wrapper {
+        padding: 0.75rem;
+    }
+
+    .slds-card__body_inner {
+        padding: 1rem;
+    }
+}
+
+/* RTL Support for Hebrew */
+[dir="rtl"] .slds-page-header__title {
+    text-align: right;
+}
+
+[dir="rtl"] .slds-media__figure {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+/* Accessibility Focus Styles */
+lightning-button:focus-within {
+    outline: 2px solid #0176d3;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .slds-card__body_inner {
+        padding: 0;
+    }
+
+    .product-group-wrapper {
+        border: 1px solid #000;
+        page-break-inside: avoid;
+    }
+
+    lightning-button {
+        display: none;
+    }
+}

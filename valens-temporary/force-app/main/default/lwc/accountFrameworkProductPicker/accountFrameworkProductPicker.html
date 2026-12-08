@@ -1,0 +1,104 @@
+<!--
+  @description Template for Account Framework Product Picker component
+  @author Valens Development Team
+  @date 2025
+-->
+<template>
+    <!-- Modal -->
+    <section
+        role="dialog"
+        tabindex="-1"
+        aria-labelledby="modal-heading-01"
+        aria-modal="true"
+        class={modalClass}
+    >
+        <div class="slds-modal__container">
+            <!-- Modal Header -->
+            <header class="slds-modal__header">
+                <lightning-button-icon
+                    icon-name="utility:close"
+                    alternative-text="Close"
+                    variant="bare-inverse"
+                    class="slds-modal__close"
+                    onclick={handleCloseModal}
+                ></lightning-button-icon>
+                <h2
+                    id="modal-heading-01"
+                    class="slds-text-heading_medium slds-hyphenate"
+                >
+                    Add Product to Framework
+                </h2>
+            </header>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <template if:true={hasProducts}>
+                    <!-- Product Selection Combobox -->
+                    <div class="slds-form-element">
+                        <lightning-combobox
+                            name="productPicker"
+                            label="Select Product"
+                            value={selectedProductId}
+                            placeholder="Choose a product..."
+                            options={productOptions}
+                            onchange={handleProductChange}
+                            required
+                            message-when-value-missing="Please select a product"
+                            class="slds-m-bottom_medium"
+                        ></lightning-combobox>
+                    </div>
+
+                    <!-- Display Product Code -->
+                    <template if:true={hasSelectedProductCode}>
+                        <div class="slds-form-element slds-m-top_medium">
+                            <div class="slds-form-element__control">
+                                <div class="slds-text-body_regular">
+                                    <span class="slds-text-color_weak">Product Code: </span>
+                                    <span class="slds-text-body_regular slds-text-color_default">
+                                        {selectedProductCode}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- No Products Available Message -->
+                <template if:true={hasNoProducts}>
+                    <div class="slds-text-align_center slds-p-vertical_large">
+                        <lightning-icon
+                            icon-name="utility:info"
+                            alternative-text="Info"
+                            size="small"
+                            class="slds-m-bottom_small"
+                        ></lightning-icon>
+                        <p class="slds-text-body_regular slds-text-color_weak">
+                            No products available to add. All products may already be in the framework.
+                        </p>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <lightning-button
+                    label="Cancel"
+                    title="Cancel"
+                    onclick={handleCancel}
+                    class="slds-m-left_x-small"
+                ></lightning-button>
+                <lightning-button
+                    variant="brand"
+                    label="Add Product"
+                    title="Add Product"
+                    onclick={handleAddProduct}
+                    disabled={isAddButtonDisabled}
+                    class="slds-m-left_x-small"
+                ></lightning-button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Backdrop -->
+    <div class={backdropClass}></div>
+</template>

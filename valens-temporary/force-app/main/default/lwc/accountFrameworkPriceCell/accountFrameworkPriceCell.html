@@ -1,0 +1,39 @@
+<!--
+  @description Template for the account framework price cell component
+  @author Valens Development Team
+  @date 2025
+-->
+<template>
+    <div class={cellContainerClass} onclick={handleCellClick}>
+        <!-- Display Mode -->
+        <template if:true={showDisplayMode}>
+            <span class="price-display">
+                {formattedPrice}
+            </span>
+            <template if:true={isModified}>
+                <lightning-icon
+                    icon-name="utility:edit"
+                    alternative-text="Modified"
+                    size="xx-small"
+                    class="cell-modified-icon"
+                ></lightning-icon>
+            </template>
+        </template>
+
+        <!-- Edit Mode -->
+        <template if:true={showEditMode}>
+            <lightning-input
+                type="number"
+                value={editValue}
+                formatter="currency"
+                step="0.001"
+                min="0"
+                variant="label-hidden"
+                onchange={handleInputChange}
+                onblur={handleBlur}
+                onkeyup={handleKeyUp}
+                class="price-input"
+            ></lightning-input>
+        </template>
+    </div>
+</template>

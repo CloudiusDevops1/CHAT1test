@@ -1,0 +1,193 @@
+<template>
+    <div class="product-table-container">
+        <!-- Product Header -->
+        <div class="slds-grid slds-grid_align-spread product-header">
+            <div class="slds-col">
+                <h3 class="slds-text-heading_small product-name">
+                    {productName}
+                </h3>
+            </div>
+            <div class="slds-col slds-no-flex" if:true={isEditable}>
+                <lightning-button-icon
+                    icon-name="utility:delete"
+                    alternative-text="Remove Product"
+                    title="Remove Product"
+                    variant="bare"
+                    onclick={handleRemoveProduct}
+                    class="remove-product-btn">
+                </lightning-button-icon>
+            </div>
+        </div>
+
+        <!-- Pricing Table -->
+        <div class="slds-scrollable_x" if:true={hasRows}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered pricing-table">
+                <!-- Table Header -->
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <!-- Remove Row Column Header -->
+                        <th scope="col" class="remove-row-col" if:true={isEditable}>
+                            <div class="slds-truncate" title="Remove">
+                                <span class="slds-assistive-text">Remove</span>
+                            </div>
+                        </th>
+
+                        <!-- From Column Header -->
+                        <th scope="col" class="quantity-col">
+                            <div class="slds-truncate" title="From">From</div>
+                        </th>
+
+                        <!-- To Column Header -->
+                        <th scope="col" class="quantity-col">
+                            <div class="slds-truncate" title="To">To</div>
+                        </th>
+
+                        <!-- Year Column Headers -->
+                        <template for:each={yearsWithFlags} for:item="yearObj">
+                            <th scope="col" key={yearObj.year} class="year-col">
+                                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <span class="slds-truncate" title={yearObj.year}>{yearObj.year}</span>
+                                    <template if:true={isEditable}>
+                                        <lightning-button-icon
+                                            icon-name="utility:close"
+                                            alternative-text="Remove Year"
+                                            title="Remove Year"
+                                            variant="bare"
+                                            data-year={yearObj.year}
+                                            onclick={handleRemoveYear}
+                                            class="remove-year-btn">
+                                        </lightning-button-icon>
+                                    </template>
+                                </div>
+                            </th>
+                        </template>
+
+                        <!-- Add Year Column Header -->
+                        <th scope="col" class="add-year-col" if:true={isEditable}>
+                            <lightning-button-icon
+                                icon-name="utility:add"
+                                alternative-text="Add Year"
+                                title={addYearTitle}
+                                variant="bare"
+                                onclick={handleAddYear}
+                                class="add-year-btn">
+                            </lightning-button-icon>
+                        </th>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody>
+                    <template for:each={rows} for:item="row" for:index="rowIndex">
+                        <tr key={row.rowKey} class="slds-hint-parent">
+                            <!-- Remove Row Column -->
+                            <td class="remove-row-col" if:true={isEditable}>
+                                <lightning-button-icon
+                                    icon-name="utility:close"
+                                    alternative-text="Remove Row"
+                                    title="Remove Row"
+                                    variant="bare"
+                                    data-row-index={rowIndex}
+                                    onclick={handleRemoveRow}
+                                    class="remove-row-btn">
+                                </lightning-button-icon>
+                            </td>
+
+                            <!-- From Quantity Column -->
+                            <td class="quantity-col">
+                                <template if:true={isEditable}>
+                                    <div title={row.fromTitle}>
+                                        <lightning-input
+                                            type="number"
+                                            value={row.fromQty}
+                                            data-row-index={rowIndex}
+                                            step="1"
+                                            onblur={handleFromQtyCommit}
+                                            onkeydown={handleQuantityKeyDown}
+                                            variant="label-hidden"
+                                            label="From Quantity"
+                                            class={row.fromInputClass}>
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                                <template if:false={isEditable}>
+                                    <div class="slds-truncate quantity-value">
+                                        {row.formattedFromQty}
+                                    </div>
+                                </template>
+                            </td>
+
+                            <!-- To Quantity Column -->
+                            <td class="quantity-col">
+                                <template if:true={isEditable}>
+                                    <div title={row.toTitle}>
+                                        <lightning-input
+                                            type="number"
+                                            value={row.toQty}
+                                            data-row-index={rowIndex}
+                                            step="1"
+                                            onblur={handleToQtyCommit}
+                                            onkeydown={handleQuantityKeyDown}
+                                            variant="label-hidden"
+                                            label="To Quantity"
+                                            class={row.toInputClass}>
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                                <template if:false={isEditable}>
+                                    <div class="slds-truncate quantity-value">
+                                        {row.formattedToQty}
+                                    </div>
+                                </template>
+                            </td>
+
+                            <!-- Price Columns for Each Year -->
+                            <template for:each={row.yearPriceList} for:item="yearPrice">
+                                <td key={yearPrice.year} class={yearPrice.cellClass} title={yearPrice.tooltip}>
+                                    <template if:true={isEditable}>
+                                        <lightning-input
+                                            type="number"
+                                            value={yearPrice.displayValue}
+                                            data-row-index={rowIndex}
+                                            data-year={yearPrice.year}
+                                            onchange={handlePriceChange}
+                                            variant="label-hidden"
+                                            label="Price"
+                                            step="0.001"
+                                            formatter="decimal"
+                                            class="price-input">
+                                        </lightning-input>
+                                    </template>
+                                    <template if:false={isEditable}>
+                                        <div class="price-value" title={yearPrice.tooltip}>
+                                            {yearPrice.formattedPrice}
+                                        </div>
+                                    </template>
+                                </td>
+                            </template>
+
+                            <!-- Empty cell for Add Year column -->
+                            <td class="add-year-col" if:true={isEditable}></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- No Data Message -->
+        <div if:false={hasRows} class="slds-text-align_center slds-m-vertical_medium">
+            <p class="slds-text-color_weak">No pricing rows available</p>
+        </div>
+
+        <!-- Add Quantity Step -->
+        <div class="add-row-container" if:true={isEditable}>
+            <lightning-button
+                label="Add Quantity Step"
+                icon-name="utility:add"
+                variant="base"
+                onclick={handleAddRow}
+                class="add-row-btn">
+            </lightning-button>
+        </div>
+    </div>
+</template>

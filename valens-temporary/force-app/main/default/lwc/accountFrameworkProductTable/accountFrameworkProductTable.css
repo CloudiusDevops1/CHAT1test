@@ -1,0 +1,231 @@
+/* Product Table Container */
+.product-table-container {
+    margin-bottom: 1.5rem;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+}
+
+/* Product Header */
+.product-header {
+    padding: 0.75rem 1rem;
+    background-color: #f3f2f2;
+    border-bottom: 1px solid #dddbda;
+}
+
+.product-name {
+    font-weight: 700;
+    color: #080707;
+    margin: 0;
+}
+
+.remove-product-btn {
+    color: #c23934;
+}
+
+.remove-product-btn:hover {
+    color: #a61a15;
+}
+
+/* Pricing Table */
+.pricing-table {
+    margin: 0;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.pricing-table thead th {
+    background-color: #fafaf9;
+    font-weight: 700;
+    text-align: center;
+    padding: 0.5rem;
+    border: 1px solid #dddbda;
+    white-space: nowrap;
+}
+
+.pricing-table tbody td {
+    padding: 0.5rem;
+    border: 1px solid #dddbda;
+    text-align: center;
+}
+
+/* Column Sizing */
+.remove-row-col {
+    width: 50px;
+    text-align: center;
+}
+
+.quantity-col {
+    min-width: 100px;
+    text-align: right;
+}
+
+.year-col {
+    min-width: 100px;
+}
+
+.price-col {
+    min-width: 100px;
+}
+
+/* Quantity Values */
+.quantity-value {
+    text-align: right;
+    padding-right: 0.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Price Cells and Inputs */
+.price-cell {
+    background-color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.price-input {
+    width: 100%;
+}
+
+.price-input input {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.price-value {
+    text-align: right;
+    padding-right: 0.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Modified Price Highlighting - Status-based colors */
+/* Modified - Approved (Green) */
+.modified-approved {
+    background-color: #c6f2c9 !important;
+}
+.modified-approved .price-input input,
+.modified-approved .price-value {
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* Modified - Rejected (Red) */
+.modified-rejected {
+    background-color: #fecdca !important;
+}
+.modified-rejected .price-input input,
+.modified-rejected .price-value {
+    font-weight: bold;
+    color: #c62828;
+}
+
+/* Modified - In Approval (Darker Orange) */
+.modified-pending {
+    background-color: #ffe0b2 !important;
+    cursor: help;
+}
+.modified-pending .price-input input,
+.modified-pending .price-value {
+    font-weight: bold;
+    color: #e65100;
+}
+.modified-pending .price-value {
+    cursor: help;
+}
+
+/* Year Column Remove Button */
+.remove-year-btn {
+    color: #c23934;
+    margin-left: 0.25rem;
+}
+
+.remove-year-btn:hover {
+    color: #a61a15;
+}
+
+/* Responsive Table Scroll */
+.slds-scrollable_x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Row Hover Effect */
+.pricing-table tbody tr:hover {
+    background-color: #fafaf9;
+}
+
+/* Lightning Input Overrides */
+.pricing-table lightning-input {
+    --slds-c-input-sizing-border: 0;
+    --slds-c-input-shadow: none;
+}
+
+.pricing-table lightning-input input {
+    border: 1px solid transparent;
+    padding: 0.25rem 0.5rem;
+}
+
+.pricing-table lightning-input input:focus {
+    border-color: #1589ee;
+    box-shadow: 0 0 3px #1589ee;
+}
+
+/* Remove Row Button Styling */
+.remove-row-col {
+    vertical-align: middle;
+}
+
+.remove-row-btn {
+    color: #c23934;
+}
+
+.remove-row-btn:hover {
+    color: #a61a15;
+}
+
+/* Quantity Inputs (From / To) */
+.quantity-input {
+    width: 100%;
+}
+
+.quantity-input input {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Quantity step that breaks the consecutive rule - blocked at save time */
+.pricing-table .quantity-error input {
+    border: 1px solid #ea001e;
+    background-color: #fef1f1;
+    color: #ba0517;
+    font-weight: 700;
+}
+
+/* Add Quantity Step Button */
+.add-row-container {
+    padding: 0.5rem 1rem;
+    border-top: 1px solid #dddbda;
+    background-color: #fafaf9;
+}
+
+.add-row-btn {
+    --slds-c-button-text-color: #0176d3;
+}
+
+/* Add Year Column Styling */
+.add-year-col {
+    width: 50px;
+    text-align: center;
+    background-color: #fafaf9;
+}
+
+.add-year-btn {
+    color: #0176d3;
+}
+
+.add-year-btn:hover {
+    color: #014486;
+}
+
+/* No Data Message */
+.slds-text-color_weak {
+    color: #706e6b;
+}

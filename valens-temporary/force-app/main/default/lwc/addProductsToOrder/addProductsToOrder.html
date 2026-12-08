@@ -1,0 +1,176 @@
+<template>
+    <lightning-quick-action-panel header="Add Order Products">
+        <div class="panel-body">
+            <!-- ================= PAGE 1 : SEARCH & SELECT ================= -->
+            <template if:true={isStepOne}>
+                <div class="sticky-header">
+                    <lightning-input
+                        type="search"
+                        label="Search Products"
+                        variant="label-hidden"
+                        placeholder="Search Products..."
+                        onchange={handleSearch}
+                        class="slds-m-bottom_x-small"
+                    ></lightning-input>
+
+                    <div class="slds-m-bottom_xx-small">
+                        <a href="javascript:void(0);" onclick={handleToggleShowSelected}>{showSelectedLabel}</a>
+                    </div>
+                </div>
+
+                <div class="slds-is-relative">
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading products" size="small"></lightning-spinner>
+                    </template>
+
+                    <lightning-datatable
+                        key-field="PricebookEntryId"
+                        data={displayedRows}
+                        columns={columns}
+                        selected-rows={selectedRowIds}
+                        onrowselection={handleRowSelection}
+                    ></lightning-datatable>
+
+                    <template if:true={hasNoResults}>
+                        <p class="slds-text-align_center slds-text-color_weak slds-p-vertical_medium">
+                            No products found.
+                        </p>
+                    </template>
+                </div>
+            </template>
+
+            <!-- ================= PAGE 2 : EDIT SELECTED ================= -->
+            <template if:true={isStepTwo}>
+                <h2 class="slds-text-heading_small slds-text-align_center slds-m-bottom_small">
+                    Edit Selected Order Products
+                </h2>
+
+                <div class="table-scroll">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="slds-text-title_caps" scope="col" style="width:2rem;">#</th>
+                                <th class="slds-text-title_caps" scope="col">Product</th>
+                                <th class="slds-text-title_caps" scope="col"><abbr class="slds-required" title="required">*</abbr> Quantity</th>
+                                <th class="slds-text-title_caps" scope="col">Line Description</th>
+                                <th class="slds-text-title_caps" scope="col"><abbr class="slds-required" title="required">*</abbr> Requested Date</th>
+                                <th class="slds-text-title_caps" scope="col"><abbr class="slds-required" title="required">*</abbr> Shipment Date</th>
+                                <th class="slds-text-title_caps" scope="col"><abbr class="slds-required" title="required">*</abbr> Unit Price</th>
+                                <th class="slds-text-title_caps" scope="col">Ignore Ship Date Validation</th>
+                                <th class="slds-text-title_caps" scope="col" style="width:3rem;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={lines} for:item="line" for:index="idx">
+                                <tr key={line.key}>
+                                    <td>{line.rowNumber}</td>
+                                    <td>
+                                        <div class="slds-truncate" title={line.productName}>{line.productName}</div>
+                                        <div class="slds-text-body_small slds-text-color_weak">{line.productCode}</div>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="number"
+                                            variant="label-hidden"
+                                            label="Quantity"
+                                            min="1"
+                                            step="1"
+                                            value={line.quantity}
+                                            data-key={line.key}
+                                            onchange={handleQuantityChange}
+                                        ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="text"
+                                            variant="label-hidden"
+                                            label="Line Description"
+                                            value={line.lineDescription}
+                                            data-key={line.key}
+                                            onchange={handleDescriptionChange}
+                                        ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="date"
+                                            variant="label-hidden"
+                                            label="Requested Date"
+                                            value={line.requestedDate}
+                                            data-key={line.key}
+                                            onchange={handleRequestedDateChange}
+                                        ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="date"
+                                            variant="label-hidden"
+                                            label="Shipment Date"
+                                            value={line.serviceDate}
+                                            data-key={line.key}
+                                            onchange={handleShipmentDateChange}
+                                        ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="number"
+                                            variant="label-hidden"
+                                            label="Unit Price"
+                                            formatter="currency"
+                                            step="0.01"
+                                            value={line.salesPrice}
+                                            data-key={line.key}
+                                            onchange={handleSalesPriceChange}
+                                        ></lightning-input>
+                                    </td>
+                                    <td class="slds-text-align_center">
+                                        <lightning-input
+                                            type="checkbox"
+                                            variant="label-hidden"
+                                            label="Ignore Ship Date Validation"
+                                            checked={line.ignoreShipDateValidation}
+                                            data-key={line.key}
+                                            onchange={handleIgnoreShipDateChange}
+                                        ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-button-icon
+                                            icon-name="utility:delete"
+                                            variant="border-filled"
+                                            alternative-text="Delete row"
+                                            title="Delete"
+                                            data-key={line.key}
+                                            onclick={handleDeleteRow}
+                                        ></lightning-button-icon>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <div slot="footer">
+            <template if:true={isStepOne}>
+                <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button
+                    variant="brand"
+                    label="Next"
+                    onclick={handleNext}
+                    disabled={isNextDisabled}
+                ></lightning-button>
+            </template>
+            <template if:true={isStepTwo}>
+                <lightning-button label="Back" onclick={handleBack} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button
+                    variant="brand"
+                    label="Save"
+                    onclick={handleSave}
+                    disabled={isSaveDisabled}
+                ></lightning-button>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

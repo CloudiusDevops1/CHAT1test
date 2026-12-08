@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Not_Found_In_Account_Framework__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Product Not Found In Account Framework</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,111 @@
+/**
+ * Styles for the account framework price cell component
+ * Includes color coding for different status states
+ */
+
+.cell-container {
+    padding: 4px 8px;
+    min-width: 70px;
+    text-align: right;
+    position: relative;
+    transition: background-color 0.2s ease;
+    border-radius: 2px;
+}
+
+.cell-container.editable {
+    cursor: pointer;
+}
+
+.cell-container.editable:hover {
+    background-color: #f3f3f3;
+}
+
+/* Modified price highlighting - Status-based colors */
+/* Modified - Approved (Green) */
+.cell-approved {
+    background-color: #c6f2c9;
+}
+.cell-approved:hover {
+    background-color: #b5e8b2;
+}
+.cell-approved .price-display {
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* Modified - Rejected (Red) */
+.cell-rejected {
+    background-color: #fecdca;
+}
+.cell-rejected:hover {
+    background-color: #f0b0b0;
+}
+.cell-rejected .price-display {
+    font-weight: bold;
+    color: #c62828;
+}
+
+/* Modified - In Approval (Darker Orange) */
+.cell-pending {
+    background-color: #ffe0b2;
+}
+.cell-pending:hover {
+    background-color: #ffcc80;
+}
+.cell-pending .price-display {
+    font-weight: bold;
+    color: #e65100;
+}
+
+/* Price display */
+.price-display {
+    font-weight: 500;
+    font-size: 14px;
+    color: #080707;
+    direction: ltr;
+    display: inline-block;
+}
+
+/* Modified icon */
+.cell-modified-icon {
+    font-size: 10px;
+    margin-left: 4px;
+    vertical-align: middle;
+    color: #706e6b;
+}
+
+/* Edit mode input */
+.price-input {
+    margin: 0;
+    padding: 0;
+}
+
+.price-input input {
+    text-align: right;
+    font-size: 14px;
+    padding: 2px 4px;
+    direction: ltr;
+}
+
+/* Remove spinner buttons from number input */
+.price-input input::-webkit-inner-spin-button,
+.price-input input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.price-input input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cell-container {
+        min-width: 60px;
+        padding: 2px 4px;
+    }
+
+    .price-display {
+        font-size: 12px;
+    }
+}

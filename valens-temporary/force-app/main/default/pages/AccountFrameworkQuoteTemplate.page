@@ -1,0 +1,5 @@
+<apex:page controller="AccountFrameworkQuoteTemplateController"
+           action="{!redirect}"
+           showHeader="false"
+           sidebar="false">
+</apex:page>
