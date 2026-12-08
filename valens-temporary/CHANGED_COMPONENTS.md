@@ -107,3 +107,8 @@ Retrieved from the `temporary` org because the first export lacked them:
 - Custom metadata type `FW_Approval_Steps__mdt` (fields `Product__c`, `Step_1__c`, `Step_2__c`) and records `FW_Approval_Steps.Approval_Steps_Limit`, `FW_Approval_Steps.Approval_Steps_Limit_ProAV` (queried by AccountFrameworkController).
 - Fields used in the Apex: `Account.Market__c`, `OpportunityLineItem.End_Customer__c`, `OrderItem.RequestedDate__c`, `OrderItem.Service_Date__c`, `OrderItem.Ignore_Ship_Date_Validation__c`. Parent object files `Account`, `OpportunityLineItem` and `OrderItem` came with them; review before deploying.
 - No custom labels or custom permissions are referenced by the LWCs or Apex.
+
+## Follow-up: permission set (2026-12-08)
+- PermissionSet `Account_Framework` (label "Account Framework"). It was retrieved together with the CustomObjects Account_Framework__c, Account_Framework_Item__c, Opportunity, Order, OrderItem, OpportunityLineItem, Product2, Quote and QuoteLineItem, so its field permissions are complete. Only the permission set file was kept; the object files already in this export were not changed.
+- Field permissions in the source org: Account_Framework__c (9), Account_Framework_Item__c (8), Product2 (33), QuoteLineItem (3), Quote (2), Opportunity (1), Order (1). It has **none** for OrderItem or OpportunityLineItem.
+- It grants access to Apex classes `QuoteApprovalController` and `QuoteApprovalControllerTest`, which are **not** in this export. Deploying it to dev4 fails if those classes are missing there. In that case, retrieve them too or remove those `classAccesses` entries.
