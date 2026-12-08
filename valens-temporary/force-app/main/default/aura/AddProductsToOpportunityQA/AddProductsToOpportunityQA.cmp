@@ -1,0 +1,11 @@
+<!--
+  @description  Quick action wrapper that hosts the addProductsToOpportunity LWC. Its only
+                job is to run in an Aura context so that, after products are saved, it can
+                fire force:refreshView to refresh the record page and the standard Products
+                related list (which a pure-LWC ScreenAction cannot do), then close the modal.
+  @author       iCloudius
+  @date         2026
+-->
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global">
+    <c:addProductsToOpportunity recordId="{!v.recordId}" onclose="{!c.handleClose}" />
+</aura:component>

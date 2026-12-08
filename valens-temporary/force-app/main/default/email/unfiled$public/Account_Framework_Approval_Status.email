@@ -1,0 +1,5 @@
+Hello,
+
+Your framework request for {!Account_Framework__c.Account__c} has been {!Account_Framework__c.Status__c}.
+
+Link to account framework: {!Account_Framework__c.Link}

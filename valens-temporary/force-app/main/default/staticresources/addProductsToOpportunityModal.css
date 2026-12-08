@@ -1,0 +1,33 @@
+/*
+ * Styles ONLY the "Add Products" screen quick action modal (Opportunity). The
+ * :has() selector restricts every override to modals that actually contain the
+ * addProductsToOpportunity component, so no other quick action or dialog is affected.
+ */
+
+/* Bottom-align the modal so its bottom edge is the bottom of the screen. That
+ * makes the sticky footer sit flush at the bottom (no gap); any spare space ends
+ * up above the header instead. */
+.slds-modal:has(c-add-products-to-opportunity) {
+    align-items: flex-end !important;
+}
+
+/* Widen the modal so the page-2 editable grid fits without a horizontal scroll. */
+.slds-modal__container:has(c-add-products-to-opportunity) {
+    width: 90vw !important;
+    max-width: 90vw !important;
+    margin-bottom: 0 !important;
+}
+
+/* Single scroll: the modal body (platform default) is the only scroll region — we
+ * deliberately do NOT cap it here, which would add a second scrollbar.
+ * The footer (Cancel / Next) lives inside that scrolling body, so pin it to the
+ * bottom with position:sticky. It is painted a light SFDC blue (lighter than the
+ * brand blue on the Next button) with a top border so it clearly reads as a
+ * footer strip and the rows do not show through it. */
+.slds-modal__container:has(c-add-products-to-opportunity) .slds-modal__footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background-color: var(--slds-g-color-brand-base-95, #eaf4fd);
+    border-top: 1px solid var(--slds-g-color-brand-base-80, #aacbeb);
+}

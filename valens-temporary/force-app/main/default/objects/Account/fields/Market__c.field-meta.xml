@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Market__c</fullName>
+    <label>Market</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Installation Accessories</fullName>
+                <default>false</default>
+                <label>Installation Accessories</label>
+            </value>
+            <value>
+                <fullName>Consumer Electronics</fullName>
+                <default>false</default>
+                <label>Consumer Electronics</label>
+            </value>
+            <value>
+                <fullName>Security and Surveillance</fullName>
+                <default>false</default>
+                <label>Security and Surveillance</label>
+            </value>
+            <value>
+                <fullName>Digital Signage</fullName>
+                <default>false</default>
+                <label>Digital Signage</label>
+            </value>
+            <value>
+                <fullName>Industrial PC</fullName>
+                <default>false</default>
+                <label>Industrial PC</label>
+            </value>
+            <value>
+                <fullName>Medical</fullName>
+                <default>false</default>
+                <label>Medical</label>
+            </value>
+            <value>
+                <fullName>Pro AV</fullName>
+                <default>false</default>
+                <label>Pro AV</label>
+            </value>
+            <value>
+                <fullName>Fiber Optic</fullName>
+                <default>false</default>
+                <label>Fiber Optic</label>
+            </value>
+            <value>
+                <fullName>Projectors</fullName>
+                <default>false</default>
+                <label>Projectors</label>
+            </value>
+            <value>
+                <fullName>Projectors (Educational)</fullName>
+                <default>false</default>
+                <label>Projectors (Educational)</label>
+            </value>
+            <value>
+                <fullName>KVM</fullName>
+                <default>false</default>
+                <label>KVM</label>
+            </value>
+            <value>
+                <fullName>STB</fullName>
+                <default>false</default>
+                <label>STB</label>
+            </value>
+            <value>
+                <fullName>BroadCast</fullName>
+                <default>false</default>
+                <label>BroadCast</label>
+            </value>
+            <value>
+                <fullName>Switch</fullName>
+                <default>false</default>
+                <label>Switch</label>
+            </value>
+            <value>
+                <fullName>Video Conferencing</fullName>
+                <default>false</default>
+                <label>Video Conferencing</label>
+            </value>
+            <value>
+                <fullName>AVR</fullName>
+                <default>false</default>
+                <label>AVR</label>
+            </value>
+            <value>
+                <fullName>Automotive</fullName>
+                <default>false</default>
+                <label>Automotive</label>
+            </value>
+            <value>
+                <fullName>ProAV Automotive-Internal</fullName>
+                <default>false</default>
+                <label>ProAV Automotive-Internal</label>
+            </value>
+            <value>
+                <fullName>Transportation</fullName>
+                <default>false</default>
+                <label>Transportation</label>
+            </value>
+            <value>
+                <fullName>Robotics</fullName>
+                <default>false</default>
+                <label>Robotics</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

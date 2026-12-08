@@ -1,0 +1,8 @@
+Hello,
+
+A Framework/Quote request for {!Quote.Account_Name__c} {!Account_Framework__c.Account__c} has been automatically approved (the discount is below the threshold requiring approval).
+
+Link to account framework/quote: {!Quote.Link}  {!Account_Framework__c.Link}
+
+
+Thanks

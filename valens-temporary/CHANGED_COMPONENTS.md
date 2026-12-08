@@ -97,3 +97,13 @@ ApexTrigger, WebLink: no matches. ValidationRule: no changes since 2026-10-01.
 - `Approval Page Layout: …` entries are not standalone Layout metadata; they are defined inside the corresponding ApprovalProcess files.
 - Account layouts (that hold the `Account.Account_Framework` quick action) were not changed since 2026-02 and were not retrieved.
 - Other Quote approval processes changed 2026-10-08 were not retrieved (not Account Framework related).
+
+## Follow-up: dependencies added after dev4 validation (2026-12-08)
+Retrieved from the `temporary` org because the first export lacked them:
+- StaticResource: `addProductsToOpportunityModal`, `addProductsToOrderModal` (referenced via `@salesforce/resourceUrl` in the add-products LWCs).
+- AuraDefinitionBundle: `AddProductsToOpportunityQA`, `AddProductsToOrderQA` (the quick-action wrappers used by `Add_Products_LWC`).
+- Workflow `Account_Framework__c` (entire file). It holds every action the Account_Framework__c approval processes use: field updates `Update_Approver_to_Gili`, `Update_Approver_to_Yoram_Salinger`, `Approval_Required_False`, `Set_Approval_Date`, `Update_Framework_Status_to_Approved/_In_Approval/_Rejected`; alerts `Approval_Request_Status`, `Framework_Quote_Auto_Approval`. All names were checked against the approval-process files.
+- EmailTemplate: `unfiled$public/Account_Framework_Approval_Status`, `unfiled$public/Framework_Quote_Auto_Approval` (used by the alerts above).
+- Custom metadata type `FW_Approval_Steps__mdt` (fields `Product__c`, `Step_1__c`, `Step_2__c`) and records `FW_Approval_Steps.Approval_Steps_Limit`, `FW_Approval_Steps.Approval_Steps_Limit_ProAV` (queried by AccountFrameworkController).
+- Fields used in the Apex: `Account.Market__c`, `OpportunityLineItem.End_Customer__c`, `OrderItem.RequestedDate__c`, `OrderItem.Service_Date__c`, `OrderItem.Ignore_Ship_Date_Validation__c`. Parent object files `Account`, `OpportunityLineItem` and `OrderItem` came with them; review before deploying.
+- No custom labels or custom permissions are referenced by the LWCs or Apex.
